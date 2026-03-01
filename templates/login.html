@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Music Recommendation System</h1>
+    </header>
+
+    <main class="login-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <section class="login-section">
+            <h2>Login</h2>
+            <form method="POST" action="{{ url_for('main.login') }}" class="login-form">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" class="login-button">Login</button>
+            </form>
+
+            <p>Don't have an account? <a href="{{ url_for('main.register') }}">Register</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>2026 Music Recommendation System</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,693 @@
+
+/* -------------------------------------------------------------------------- */
+/*  Podstawowe style                                                          */
+/* -------------------------------------------------------------------------- */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header,
+main,
+footer {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    color: #157a38;
+    text-shadow: none;
+}
+
+a {
+    color: #157a38;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #14853e;
+    text-decoration: underline;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Stopka                                                                    */
+/* -------------------------------------------------------------------------- */
+
+footer {
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Strona główna (index.html)                                                */
+/* -------------------------------------------------------------------------- */
+
+.welcome-section {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.welcome-section h2 {
+    margin-top: 0;
+}
+
+.welcome-section p {
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin: 15px 0;
+    color: #444;
+}
+
+.welcome-section ol {
+    text-align: left;
+    max-width: 700px;
+    margin: 25px auto;
+    padding-left: 0;
+    list-style-position: inside;
+    color: #444;
+}
+
+.welcome-section ol li {
+    margin-bottom: 12px;
+    line-height: 1.7;
+    padding-left: 10px;
+}
+
+.welcome-section ol li::marker {
+    color: #157a38;
+    font-weight: bold;
+}
+
+.get-started-button {
+    display: inline-block;
+    background-color: #157a38;
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.get-started-button:hover {
+    background-color: #14853e;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(29, 185, 84, 0.3);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Formularze logowania i rejestracji                                        */
+/* -------------------------------------------------------------------------- */
+
+.login-section,
+.register-section {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-form,
+.register-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-form label,
+.register-form label {
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.register-form input[type="text"],
+.register-form input[type="password"],
+.register-form input[type="checkbox"] {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    color: #1a1a1a;
+    font-size: 1em;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.register-form input[type="text"],
+.register-form input[type="password"] {
+    width: 100%;
+}
+
+.login-form input:focus,
+.register-form input:focus {
+    outline: 2px solid #157a38;
+    background-color: #fff;
+}
+
+.login-button,
+.register-button {
+    background-color: #157a38;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.login-button:hover,
+.register-button:hover {
+    background-color: #14853e;
+}
+
+/* Style dla checkboxów gatunków */
+.register-form label {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.register-form input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Komunikaty flash                                                          */
+/* -------------------------------------------------------------------------- */
+
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.flashes li {
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 0.95em;
+    border-left: 4px solid;
+}
+
+.flashes li.success {
+    background-color: rgba(29, 185, 84, 0.1);
+    border-left-color: #157a38;
+    color: #14853e;
+}
+
+.flashes li.error {
+    background-color: rgba(255, 65, 54, 0.1);
+    border-left-color: #FF4136;
+    color: #cc1a12;
+}
+
+.flashes li.info {
+    background-color: rgba(0, 116, 217, 0.1);
+    border-left-color: #0074D9;
+    color: #005aa8;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Strona recommendations - postęp oceniania                                 */
+/* -------------------------------------------------------------------------- */
+
+.progress-info {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.rating-progress {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #157a38;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #157a38, #1ed760);
+    transition: width 0.5s ease;
+    box-shadow: none;
+}
+
+.track-counter {
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Strona recommendations - ocena utworów                                    */
+/* -------------------------------------------------------------------------- */
+
+.rate-track {
+    text-align: center;
+    margin-bottom: 30px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.rate-track .track-info {
+    margin-bottom: 15px;
+}
+
+.rate-track .track-name {
+    font-weight: bold;
+    font-size: 1.3em;
+    color: #1a1a1a;
+}
+
+.rate-track .track-artists {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.rate-track iframe {
+    margin: 20px 0;
+}
+
+.rate-track button {
+    background-color: #157a38;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    margin-top: 15px;
+}
+
+.rate-track button:hover {
+    background-color: #14853e;
+}
+
+.rate-track button:disabled,
+.rate-track button.disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Ocena gwiazdkami                                                          */
+/* -------------------------------------------------------------------------- */
+
+.rating-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 5px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.star-rating label:hover {
+    transform: scale(1.2);
+}
+
+.star-rating label svg {
+    width: 2em;
+    height: 2em;
+    fill: #ccc;
+    transition: fill 0.3s;
+}
+
+.star-rating input:checked ~ label svg,
+.star-rating label:hover svg,
+.star-rating label:hover ~ label svg {
+    fill: #FFC107;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wiadomość milestone                                                       */
+/* -------------------------------------------------------------------------- */
+
+.milestone-message {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 2px solid #157a38;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.milestone-message i {
+    font-size: 3em;
+    color: #FFC107;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+.milestone-message h3 {
+    margin: 10px 0;
+    font-size: 1.8em;
+}
+
+.milestone-message p {
+    color: #444;
+    font-size: 1.1em;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Layout 3 kolumn dla rekomendacji                                          */
+/* -------------------------------------------------------------------------- */
+
+.recommended-tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.recommendation-column {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.recommendation-column h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.2em;
+    color: #157a38;
+    border-bottom: 2px solid #157a38;
+    padding-bottom: 10px;
+}
+
+.recommendation-column h4 {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.no-recommendations {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+    font-style: italic;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Lista rekomendacji                                                        */
+/* -------------------------------------------------------------------------- */
+
+.track-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    flex-grow: 1;
+}
+
+.track-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.track-item:last-child {
+    border-bottom: none;
+}
+
+.track-item .track-info {
+    margin-bottom: 8px;
+}
+
+.track-item .track-name {
+    display: block;
+    font-weight: bold;
+    font-size: 0.95em;
+    color: #1a1a1a;
+    margin-bottom: 3px;
+}
+
+.track-item .track-artists {
+    display: block;
+    color: #666;
+    font-size: 0.85em;
+}
+
+.track-item iframe {
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Ankieta satysfakcji                                                       */
+/* -------------------------------------------------------------------------- */
+
+.satisfaction-survey {
+    text-align: center;
+    margin-top: auto;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.satisfaction-survey h4 {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #444;
+}
+
+.satisfaction-survey .star-rating {
+    margin: 15px 0;
+    gap: 3px;
+}
+
+.satisfaction-survey .star-rating label svg {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.satisfaction-survey button {
+    background-color: #157a38;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.satisfaction-survey button:hover {
+    background-color: #14853e;
+}
+
+.feedback-message {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 0.85em;
+}
+
+.feedback-message.success {
+    color: #14853e;
+    background-color: rgba(29, 185, 84, 0.1);
+}
+
+.feedback-message.error {
+    color: #cc1a12;
+    background-color: rgba(255, 65, 54, 0.1);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Przyciski akcji                                                           */
+/* -------------------------------------------------------------------------- */
+
+.recommendation-options {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.get-recommendations-button,
+.rate-more-songs-button {
+    background-color: #157a38;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.get-recommendations-button:hover,
+.rate-more-songs-button:hover {
+    background-color: #14853e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(29, 185, 84, 0.3);
+    text-decoration: none;
+    color: #fff;
+}
+
+.rate-more-songs-button.disabled {
+    background-color: #ccc;
+    color: #888;
+    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wiadomość kontynuacji                                                     */
+/* -------------------------------------------------------------------------- */
+
+.continue-message {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}
+
+.continue-message p {
+    color: #444;
+    font-size: 1.1em;
+    margin: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsywność                                                             */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .recommended-tracks-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .recommendation-column h3 {
+        font-size: 1.4em;
+    }
+}
+
+@media (max-width: 768px) {
+    header,
+    main,
+    footer {
+        padding: 15px;
+    }
+
+    .welcome-section,
+    .login-section,
+    .register-section {
+        padding: 20px;
+    }
+
+    .rate-track {
+        padding: 20px;
+    }
+
+    .star-rating label svg {
+        width: 1.5em;
+        height: 1.5em;
+    }
+
+    .recommendation-column {
+        padding: 15px;
+    }
+
+    .track-item .track-name {
+        font-size: 0.9em;
+    }
+
+    .track-item .track-artists {
+        font-size: 0.8em;
+    }
+
+    .get-started-button,
+    .get-recommendations-button,
+    .rate-more-songs-button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+
+    .milestone-message {
+        padding: 20px;
+    }
+
+    .milestone-message i {
+        font-size: 2em;
+    }
+
+    .milestone-message h3 {
+        font-size: 1.4em;
+    }
+}

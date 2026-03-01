@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+*.egg
+*.egg-info
+dist/
+build/
+eggs/
+
+# Virtual environment
+.venv/
+.venv1/
+venv/  # Dodane, jeśli używasz "venv"
+env/   # Dodane, jeśli używasz "env"
+
+# Environment variables
+.env
+
+# JetBrains IDE
+.idea/
+*.iml
+
+# OS X garbage
+.DS_Store
+
+# Log files
+*.log
+
+# Other temporary files
+*.tmp
+*~
+
+spotify_data.csv
+/scripts/plots/

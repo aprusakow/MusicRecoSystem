@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Music Recommendation System</h1>
+        {% if session['username'] %}
+        <p>Logged in as: {{ session['username'] }} | <a href="{{ url_for('main.logout') }}">Logout</a></p>
+        {% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class="flashes">
+            {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+    </header>
+
+    <main class="recommendations-main">
+        {% if track and not show_get_recommendations %}
+        <section class="rate-track">
+            <h2>Rate This Track</h2>
+
+            <div class="progress-info">
+                <p class="rating-progress">
+                    <strong>Progress:</strong> {{ rated_tracks_count }} / {{ tracks_to_rate }} tracks rated
+                </p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: {{ (rated_tracks_count / tracks_to_rate * 100)|round(1) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="track-info">
+                <span class="track-name">{{ track.track_name }}</span>
+                <span class="track-artists"> - {{ track.artists }}</span>
+            </div>
+            <iframe style="border-radius:12px"
+                src="https://open.spotify.com/embed/track/{{ track.track_URI.split(':')[-1] }}?utm_source=generator"
+                width="100%" height="80" frameborder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            <div class="rating-container">
+                <div class="star-rating">
+                    {% for i in range(1, 6) %}
+                    <input type="radio" id="star{{ i }}" name="rating" value="{{ 6 - i }}"
+                        {% if existing_rating and existing_rating.rating == 6 - i %}checked{% endif %}>
+                    <label for="star{{ i }}" title="{{ 6 - i }} stars">
+                        <svg class="star" viewBox="0 0 24 24">
+                            <path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.46,13.97L5.82,21L12,17.27Z" />
+                        </svg>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <button onclick="rateAndSubmit()">Submit</button>
+            <p class="track-counter">Track {{ rated_tracks_count + 1 }} of {{ next_milestone }} until next milestone</p>
+        </section>
+        {% endif %}
+
+        {% if show_get_recommendations %}
+        <section class="recommendation-options">
+            <div class="milestone-message">
+                <i class="fas fa-star"></i>
+                <h3>Milestone Reached!</h3>
+                <p>You've rated <strong>{{ rated_tracks_count }}</strong> tracks. Ready to see your recommendations?</p>
+            </div>
+            <button onclick="getRecommendations()" class="get-recommendations-button">
+                Get Recommendations
+            </button>
+            <p id="recommendation-message" class="feedback-message"></p>
+        </section>
+        {% endif %}
+
+        {% if show_recommendations %}
+
+        {% macro render_recommendations(recs, title, algorithm_id) %}
+        <div class="recommendation-column">
+            <h3>{{ title }}</h3>
+            {% if recs %}
+            <ul class="track-list">
+                {% for track, _ in recs %}
+                <li class="track-item">
+                    <div class="track-info">
+                        <span class="track-name">{{ track.track_name }}</span>
+                        <span class="track-artists">{{ track.artists }}</span>
+                    </div>
+                    <iframe style="border-radius:12px"
+                        src="https://open.spotify.com/embed/track/{{ track.track_URI.split(':')[-1] }}?utm_source=generator"
+                        width="100%" height="80" frameborder="0" allowfullscreen=""
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"></iframe>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="no-recommendations">Not available yet</p>
+            {% endif %}
+
+            {% if recs %}
+            <section class="satisfaction-survey">
+                <h4>Rate this algorithm</h4>
+                <form id="{{ algorithm_id }}-form" class="satisfaction-form">
+                    <div class="star-rating">
+                        {% for i in range(1, 6) %}
+                        <input type="radio" id="satisfaction-{{ algorithm_id }}-{{ i }}" name="satisfaction" value="{{ 6 - i }}">
+                        <label for="satisfaction-{{ algorithm_id }}-{{ i }}" title="{{ 6 - i }} stars">
+                            <svg class="star" viewBox="0 0 24 24">
+                                <path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.46,13.97L5.82,21L12,17.27Z" />
+                            </svg>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <button type="button" onclick="submitSatisfaction('{{ algorithm_id }}')">Submit</button>
+                    <p id="{{ algorithm_id }}-message" class="feedback-message"></p>
+                </form>
+            </section>
+            {% endif %}
+        </div>
+        {% endmacro %}
+
+        <section class="recommended-tracks-grid">
+            {{ render_recommendations(content_based_recommendations, 'Content-Based', 'content-based') }}
+            {{ render_recommendations(collaborative_recommendations, 'Collaborative', 'collaborative') }}
+            {{ render_recommendations(hybrid_recommendations, 'Hybrid', 'hybrid') }}
+        </section>
+
+        {% if show_rate_more_songs_button %}
+        <section class="recommendation-options">
+            <div class="continue-message">
+                <p>Want to improve your recommendations? Rate more tracks!</p>
+            </div>
+            <a href="#" onclick="checkSurveysAndRateMore()" class="rate-more-songs-button" id="rateMoreSongsButton">
+                Rate More Songs
+            </a>
+        </section>
+        {% endif %}
+
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>2026 Music Recommendation System</p>
+    </footer>
+
+    <script>
+        const surveyState = {
+            'content-based': {{ 'true' if not content_based_recommendations else 'false' }},
+            'collaborative': {{ 'true' if not collaborative_recommendations else 'false' }},
+            'hybrid': {{ 'true' if not hybrid_recommendations else 'false' }}
+        };
+
+        function rateAndSubmit() {
+            const ratingInput = document.querySelector('input[name="rating"]:checked');
+            if (!ratingInput) {
+                alert('Please rate the track first.');
+                return;
+            }
+
+            const rating = parseInt(ratingInput.value);
+            const trackId = "{{ track.track_id if track else '' }}";
+
+            fetch("{{ url_for('main.rate_track') }}", {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `rating=${rating}&track_id=${trackId}&action=submit`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.redirect) {
+                        window.location.replace(data.redirect);
+                    } else {
+                        window.location.href = "{{ url_for('main.recommendations') }}?current_track_index={{ current_track_index + 1 }}";
+                    }
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while sending the rating.');
+            });
+        }
+
+        function submitSatisfaction(algorithm) {
+            const form = document.getElementById(algorithm + '-form');
+            const messageElement = document.getElementById(algorithm + '-message');
+            const satisfaction = form.querySelector('input[name="satisfaction"]:checked');
+
+            if (!satisfaction) {
+                alert('Please select a satisfaction level.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('algorithm', algorithm.replace('-', '_'));
+            formData.append('satisfaction', satisfaction.value);
+
+            fetch("{{ url_for('main.submit_feedback') }}", {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    messageElement.textContent = data.message;
+                    messageElement.classList.add('success');
+                    surveyState[algorithm] = true;
+                    form.reset();
+
+                    setTimeout(() => {
+                        messageElement.textContent = '';
+                        messageElement.classList.remove('success');
+                        updateRateMoreButton();
+                    }, 3000);
+                } else {
+                    messageElement.textContent = data.message;
+                    messageElement.classList.add('error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                messageElement.textContent = 'An error occurred.';
+                messageElement.classList.add('error');
+            });
+        }
+
+        function getRecommendations() {
+            const messageElement = document.getElementById('recommendation-message');
+            messageElement.textContent = 'Generating recommendations, please wait...';
+
+            fetch("{{ url_for('main.recommendations') }}", {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({get_recommendations: true})
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Server error');
+                window.location.href = "{{ url_for('main.recommendations', show_recommendations=True) }}";
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                messageElement.textContent = 'An error occurred while getting recommendations.';
+                messageElement.classList.add('error');
+            });
+        }
+
+        function checkSurveysAndRateMore() {
+            const allSubmitted = Object.values(surveyState).every(state => state === true);
+
+            if (!allSubmitted) {
+                alert('Please fill out all satisfaction surveys before rating more songs.');
+            } else {
+                window.location.href = "{{ url_for('main.recommendations', return_to_rating=True) }}";
+            }
+        }
+
+        function updateRateMoreButton() {
+            const allSubmitted = Object.values(surveyState).every(state => state === true);
+            const button = document.getElementById('rateMoreSongsButton');
+
+            if (button) {
+                if (allSubmitted) {
+                    button.classList.remove('disabled');
+                    button.style.pointerEvents = 'auto';
+                    button.style.opacity = '1';
+                } else {
+                    button.classList.add('disabled');
+                    button.style.pointerEvents = 'none';
+                    button.style.opacity = '0.5';
+                }
+            }
+        }
+
+        window.onload = function() {
+            updateRateMoreButton();
+
+            {% if show_recommendations %}
+            history.pushState(null, null, location.href);
+            window.onpopstate = function() {
+                history.go(1);
+            };
+            {% endif %}
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Music Recommendation System</h1>
+    </header>
+
+    <main class="register-main">
+        <div id="flash-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="flashes">
+                        {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <section class="register-section">
+            <h2>Register</h2>
+            <form action="{{ url_for('main.register') }}" method="post" class="register-form" onsubmit="return validateForm()">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <label>Preferred Genres (up to 4):</label><br>
+                {% for genre in genres %}
+                    <label>
+                        <input type="checkbox" name="preferred_genres" value="{{ genre }}" class="genre-checkbox">
+                        {{ genre | title }}
+                    </label><br>
+                {% endfor %}
+
+                <button type="submit" class="register-button">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="{{ url_for('main.login') }}">Log in</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>2026 Music Recommendation System</p>
+    </footer>
+
+    <script>
+        function showFlashMessage(message, category) {
+            const flashContainer = document.getElementById('flash-container');
+
+            const existingJsFlashes = flashContainer.querySelectorAll('.flash-js');
+            existingJsFlashes.forEach(el => el.remove());
+
+            const ul = document.createElement('ul');
+            ul.className = 'flashes flash-js';
+
+            const li = document.createElement('li');
+            li.className = category;
+            li.textContent = message;
+
+            ul.appendChild(li);
+            flashContainer.appendChild(ul);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateForm() {
+            const checkboxes = document.querySelectorAll('input[name="preferred_genres"]:checked');
+
+            if (checkboxes.length < 1) {
+                showFlashMessage('Please select at least one preferred genre.', 'error');
+                return false;
+            }
+
+            if (checkboxes.length > 4) {
+                showFlashMessage('Please select at most 4 preferred genres.', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.genre-checkbox');
+
+            checkboxes.forEach(function(checkbox) {
+                checkbox.addEventListener('change', function() {
+                    const checkedCount = document.querySelectorAll('input[name="preferred_genres"]:checked').length;
+
+                    if (checkedCount >= 4) {
+                        checkboxes.forEach(function(cb) {
+                            if (!cb.checked) {
+                                cb.disabled = true;
+                            }
+                        });
+                    } else {
+                        checkboxes.forEach(function(cb) {
+                            cb.disabled = false;
+                        });
+                    }
+
+                    if (checkedCount >= 1 && checkedCount <= 4) {
+                        const flashContainer = document.getElementById('flash-container');
+                        const jsFlashes = flashContainer.querySelectorAll('.flash-js');
+                        jsFlashes.forEach(el => el.remove());
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
