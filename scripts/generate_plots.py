@@ -446,8 +446,6 @@ def plot_exp3_audio_separability(
         bbox_inches='tight', dpi=150
     )
     plt.close()
-    print("✓ exp3_audio_separability.pdf")
-
 
 # ============================================================================
 # Główna funkcja
